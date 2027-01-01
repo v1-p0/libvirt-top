@@ -1,0 +1,4 @@
+#!/bin/sh
+# ABOUTME: Start script of the AppImage: runs the packaged libvirt-top with the given arguments.
+# ABOUTME: The binary finds its libraries through its RPATH, so the programs it starts use those of the host.
+exec "$(dirname "$(readlink -f "$0")")/usr/bin/libvirt-top" "$@"

@@ -1,0 +1,50 @@
+<!-- ABOUTME: libvirt test driver config with stopped domains of different operating systems. -->
+<!-- ABOUTME: Used by the tests of the operating system icons; no daemon is needed. -->
+<node>
+  <domain type='test'>
+    <name>desk</name>
+    <uuid>44444444-4444-4444-4444-444444444441</uuid>
+    <metadata>
+      <libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0">
+        <libosinfo:os id="http://microsoft.com/win/11"/>
+      </libosinfo:libosinfo>
+    </metadata>
+    <memory unit='KiB'>1048576</memory>
+    <vcpu>4</vcpu>
+    <os>
+      <type arch='x86_64'>hvm</type>
+    </os>
+  </domain>
+  <domain type='test'>
+    <name>web</name>
+    <uuid>44444444-4444-4444-4444-444444444442</uuid>
+    <metadata>
+      <libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0">
+        <libosinfo:os id="http://fedoraproject.org/fedora/42"/>
+      </libosinfo:libosinfo>
+    </metadata>
+    <memory unit='KiB'>1048576</memory>
+    <vcpu>2</vcpu>
+    <os>
+      <type arch='x86_64'>hvm</type>
+    </os>
+  </domain>
+  <domain type='test'>
+    <name>macos</name>
+    <uuid>44444444-4444-4444-4444-444444444443</uuid>
+    <memory unit='KiB'>1048576</memory>
+    <vcpu>2</vcpu>
+    <os>
+      <type arch='x86_64'>hvm</type>
+    </os>
+  </domain>
+  <domain type='test'>
+    <name>plain</name>
+    <uuid>44444444-4444-4444-4444-444444444444</uuid>
+    <memory unit='KiB'>1048576</memory>
+    <vcpu>2</vcpu>
+    <os>
+      <type arch='x86_64'>hvm</type>
+    </os>
+  </domain>
+</node>

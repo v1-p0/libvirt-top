@@ -1,0 +1,77 @@
+---
+source: "../tests/rust/cli.rs"
+expression: json
+---
+{
+  "at_ms": 0,
+  "domains": [
+    {
+      "agent_connected": null,
+      "balloon": {
+        "present": false,
+        "stats_period_set": false
+      },
+      "cgroup": {
+        "memory_bytes": null,
+        "pressure": {
+          "cpu": null,
+          "io": null,
+          "memory": null
+        },
+        "swap_bytes": null,
+        "zswap_bytes": null
+      },
+      "cpu": {
+        "percent": 0.0,
+        "time_ns": 0
+      },
+      "disk": {
+        "read_bytes": 0,
+        "read_per_s": 0.0,
+        "write_bytes": 0,
+        "write_per_s": 0.0
+      },
+      "disks": [],
+      "id": 1,
+      "interfaces": [],
+      "kind": "vm",
+      "memory": {
+        "available_bytes": null,
+        "cache_bytes": null,
+        "free_bytes": null,
+        "major_faults": null,
+        "max_bytes": 8589934592,
+        "swap_in_bytes": null,
+        "swap_out_bytes": null,
+        "total_bytes": null,
+        "used_bytes": null
+      },
+      "name": "test",
+      "net": {
+        "rx_bytes": 0,
+        "rx_per_s": 0.0,
+        "tx_bytes": 0,
+        "tx_per_s": 0.0
+      },
+      "os": null,
+      "persistent": true,
+      "state": "running",
+      "uuid": "6695eb01-f6a4-8304-79aa-97f2502e193f",
+      "vcpus": 2
+    }
+  ],
+  "errors": [],
+  "host": {
+    "available_bytes": 0,
+    "cpu_percent": 0.0,
+    "cpus": 16,
+    "hugepages_free": 0,
+    "hugepages_total": 0,
+    "ksm_shared_bytes": 0,
+    "memory_bytes": 0,
+    "memory_overcommit": 0.0,
+    "uri": "test:///default",
+    "vcpu_overcommit": 0.125
+  },
+  "interval_ms": 0
+}

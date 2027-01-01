@@ -1,0 +1,10 @@
+# ABOUTME: Desktop entry of the AppImage. An AppImage must have one.
+# ABOUTME: It starts libvirt-top in a terminal.
+[Desktop Entry]
+Type=Application
+Name=libvirt-top
+Comment=A top-like TUI for libvirt VMs
+Exec=libvirt-top
+Icon=libvirt-top
+Terminal=true
+Categories=System;Monitor;ConsoleOnly;

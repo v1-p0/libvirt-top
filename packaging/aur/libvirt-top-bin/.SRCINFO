@@ -1,0 +1,22 @@
+pkgbase = libvirt-top-bin
+	pkgdesc = A top-like TUI for libvirt VMs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/v1-p0/libvirt-top
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libvirt
+	optdepends = virt-viewer: open the screen of a VM
+	provides = libvirt-top
+	conflicts = libvirt-top
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/v1-p0/libvirt-top/releases/download/v0.1.0/libvirt-top-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = SKIP
+	source_aarch64 = https://github.com/v1-p0/libvirt-top/releases/download/v0.1.0/libvirt-top-0.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = SKIP
+
+pkgname = libvirt-top-bin

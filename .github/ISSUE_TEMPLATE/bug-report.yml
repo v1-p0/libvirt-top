@@ -1,0 +1,58 @@
+# ABOUTME: Form for bug reports in the public repository.
+# ABOUTME: It asks for the versions and warns about private data.
+name: Bug report
+description: Something does not work.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Remove host names, IP and MAC addresses, user names and passwords.
+        A recording from `--record` contains the names and addresses of your VMs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Write the steps, the result, and the result that you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of libvirt-top
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Installation
+      options:
+        - deb
+        - rpm
+        - Arch package
+        - AppImage
+        - tar archive
+        - Nix
+        - Source code
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Operating system and version of libvirt
+      placeholder: Fedora 44, x86_64, libvirt 12.2
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The command and its full output, without private data.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private data
+      options:
+        - label: I removed the private data from this report.
+          required: true

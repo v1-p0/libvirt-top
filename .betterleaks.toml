@@ -1,0 +1,12 @@
+# ABOUTME: Secret scanning configuration for betterleaks.
+# ABOUTME: Uses the default rules but skips build outputs, Nix results and the URI test fixtures.
+
+# Build outputs and Nix results are not source.
+prefilter = '''attributes["path"] matches "(^|/)(target/|result(/|$)|[.]direnv/)"'''
+
+# The tests of the URI redaction use the fake credentials user:secret. They
+# check that a connection URI shows no credentials.
+filter = '''finding.match contains "://user:secret@"'''
+
+[extend]
+useDefault = true

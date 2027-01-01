@@ -1,0 +1,27 @@
+# ABOUTME: AUR recipe of libvirt-top-bin: installs the binary from the tar archive of a GitHub release.
+# ABOUTME: The release workflow of the private repository replaces SKIP with the checksums of the release.
+# Maintainer: v1-p0 <100716257+v1-p0@users.noreply.github.com>
+
+pkgname=libvirt-top-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='A top-like TUI for libvirt VMs'
+arch=(x86_64 aarch64)
+url='https://github.com/v1-p0/libvirt-top'
+license=(MIT)
+depends=(gcc-libs glibc libvirt)
+optdepends=('virt-viewer: open the screen of a VM')
+provides=(libvirt-top)
+conflicts=(libvirt-top)
+options=(!strip !debug)
+source_x86_64=("$url/releases/download/v$pkgver/libvirt-top-$pkgver-linux-x86_64.tar.gz")
+source_aarch64=("$url/releases/download/v$pkgver/libvirt-top-$pkgver-linux-aarch64.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+package() {
+    cd "libvirt-top-$pkgver-linux-$CARCH"
+    install -Dm755 libvirt-top "$pkgdir/usr/bin/libvirt-top"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

@@ -1,0 +1,44 @@
+# ABOUTME: nFPM config that wraps the release binary as a deb, an rpm and an Arch package.
+# ABOUTME: ARCH (amd64/arm64) and VERSION come from the environment set by scripts/package.sh.
+
+name: libvirt-top
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+release: 1
+section: admin
+priority: optional
+maintainer: v1-p0 <100716257+v1-p0@users.noreply.github.com>
+description: A top-like TUI for libvirt VMs.
+license: MIT
+homepage: https://github.com/v1-p0/libvirt-top
+
+contents:
+  - src: rust/target/package/release/libvirt-top
+    dst: /usr/bin/libvirt-top
+    file_info:
+      mode: 0755
+  - src: LICENSE
+    dst: /usr/share/licenses/libvirt-top/LICENSE
+  - src: README.md
+    dst: /usr/share/doc/libvirt-top/README.md
+
+# The binary links libvirt.so.0 and libvirt-qemu.so.0, built against
+# libvirt 8.0 and using no symbol newer than LIBVIRT_5.7.0.
+overrides:
+  deb:
+    depends:
+      - libvirt0 (>= 5.7.0)
+    # The connect command opens a viewer or a console with these.
+    suggests:
+      - virt-viewer
+      - libvirt-clients
+  rpm:
+    depends:
+      - libvirt-libs >= 5.7.0
+    suggests:
+      - virt-viewer
+      - libvirt-client
+  archlinux:
+    depends:
+      - libvirt

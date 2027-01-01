@@ -1,0 +1,12 @@
+# ABOUTME: Ignore build outputs and local Nix artifacts.
+# ABOUTME: Cargo.lock is committed because libvirt-top is a binary.
+
+/result
+/.direnv/
+/rust/target/
+/dist/
+**/*.rs.bk
+.DS_Store
+
+# Insta leaves these behind when a snapshot does not match.
+*.snap.new

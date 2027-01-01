@@ -1,0 +1,4 @@
+# ABOUTME: Trivy configuration. Trivy finds this file in the directory that it starts in.
+# ABOUTME: It names the file with the accepted findings.
+
+ignorefile: .trivyignore.yaml

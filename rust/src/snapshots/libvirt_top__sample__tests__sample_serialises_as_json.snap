@@ -1,0 +1,82 @@
+---
+source: src/sample.rs
+expression: sample
+---
+{
+  "at_ms": 1000,
+  "interval_ms": 1000,
+  "host": {
+    "uri": "test:///default",
+    "cpus": 16,
+    "memory_bytes": 3221225472,
+    "available_bytes": null,
+    "cpu_percent": null,
+    "ksm_shared_bytes": null,
+    "hugepages_total": null,
+    "hugepages_free": null,
+    "vcpu_overcommit": null,
+    "memory_overcommit": null
+  },
+  "domains": [
+    {
+      "id": 1,
+      "uuid": "6695eb01-f6a4-8304-79aa-97f2502e193f",
+      "name": "test",
+      "state": "running",
+      "persistent": true,
+      "vcpus": 2,
+      "memory": {
+        "used_bytes": 1073741824,
+        "total_bytes": null,
+        "free_bytes": null,
+        "cache_bytes": null,
+        "available_bytes": null,
+        "max_bytes": 8589934592,
+        "swap_in_bytes": null,
+        "swap_out_bytes": null,
+        "major_faults": null
+      },
+      "balloon": {
+        "present": true,
+        "stats_period_set": true
+      },
+      "kind": "vm",
+      "os": null,
+      "agent_connected": null,
+      "cpu": {
+        "time_ns": 1792414844800000000,
+        "percent": 12.5
+      },
+      "disk": {
+        "read_bytes": 1024,
+        "write_bytes": 2048,
+        "read_per_s": 1.0,
+        "write_per_s": 2.0
+      },
+      "net": {
+        "rx_bytes": 4096,
+        "tx_bytes": 8192,
+        "rx_per_s": 3.0,
+        "tx_per_s": 4.0
+      },
+      "disks": [],
+      "interfaces": [],
+      "cgroup": {
+        "memory_bytes": null,
+        "swap_bytes": null,
+        "zswap_bytes": null,
+        "pressure": {
+          "cpu": null,
+          "memory": null,
+          "io": null
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "domain": "test",
+      "message": "boom"
+    }
+  ]
+}

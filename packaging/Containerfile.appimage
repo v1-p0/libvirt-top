@@ -1,0 +1,25 @@
+# ABOUTME: Image that makes an AppImage: mksquashfs and the static runtime of the AppImage project.
+# ABOUTME: An AppImage is that runtime with a squashfs of the application appended to it.
+
+FROM docker.io/library/debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Package versions are not pinned: Debian removes superseded versions from its mirrors.
+# hadolint ignore=DL3008
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl squashfs-tools \
+    && rm -rf /var/lib/apt/lists/*
+
+# Renovate updates the release and its checksum together, one line for each architecture.
+RUN arch="$(uname -m)" \
+    && case "$arch" in \
+        x86_64) release=20251108 sum=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d ;; \
+        aarch64) release=20251108 sum=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444 ;; \
+        *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
+    esac \
+    && curl -sSfL --retry 5 -o /runtime "https://github.com/AppImage/type2-runtime/releases/download/$release/runtime-$arch" \
+    && echo "$sum  /runtime" | sha256sum -c -
+
+# Usage: make-appimage APPDIR OUTPUT
+COPY --chmod=755 appimage/make-appimage.sh /usr/local/bin/make-appimage

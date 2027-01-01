@@ -1,0 +1,15 @@
+<!-- ABOUTME: libvirt test driver config with one domain that is not running. -->
+<!-- ABOUTME: Used by the lifecycle test, so it does not disturb the other fixtures. -->
+<node>
+  <domain type='test' xmlns:test='http://libvirt.org/schemas/domain/test/1.0'>
+    <name>alpha</name>
+    <uuid>44444444-4444-4444-4444-444444444444</uuid>
+    <memory unit='KiB'>1048576</memory>
+    <currentMemory unit='KiB'>524288</currentMemory>
+    <vcpu placement='static'>2</vcpu>
+    <os>
+      <type arch='x86_64'>hvm</type>
+    </os>
+    <test:runstate>5</test:runstate>
+  </domain>
+</node>

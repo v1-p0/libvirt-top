@@ -1,0 +1,8 @@
+<!-- ABOUTME: Icon of the AppImage: three usage bars on a dark screen. -->
+<!-- ABOUTME: An AppImage must have an icon with the name in its desktop entry. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect x="16" y="32" width="224" height="192" rx="24" fill="#1e2430"/>
+  <rect x="48" y="72" width="160" height="24" rx="6" fill="#4ec9b0"/>
+  <rect x="48" y="116" width="104" height="24" rx="6" fill="#7aa2f7"/>
+  <rect x="48" y="160" width="64" height="24" rx="6" fill="#e0af68"/>
+</svg>

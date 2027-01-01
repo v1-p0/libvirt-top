@@ -1,0 +1,33 @@
+# ABOUTME: Build image for the release binary: AlmaLinux 8 with libvirt-devel and Rust.
+# ABOUTME: The oldest glibc and libvirt we support, so the binary runs on every newer distro.
+
+FROM docker.io/library/almalinux:8@sha256:768bedc30fe0a536adb0a65d2eddb7caad364e514fbddd0ae9e026975f590342
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# libvirt-devel lives in PowerTools on EL8. Package versions are not pinned:
+# the EL8 mirrors drop superseded versions, so a pin would break the build.
+# hadolint ignore=DL3041
+RUN dnf -y install dnf-plugins-core \
+    && dnf config-manager --set-enabled powertools \
+    && dnf -y install gcc pkgconf-pkg-config libvirt-devel \
+    && dnf clean all
+
+# rustup-init is pinned by version and checked against its published sha256.
+# Renovate bumps both versions; scripts/update-rustup-sha.sh, run on its branch
+# by pin-checksums.yml, rewrites the two sums below to match.
+ARG RUSTUP_VERSION=1.29.2
+ARG RUST_TOOLCHAIN=1.100.1
+RUN arch="$(uname -m)" \
+    && case "$arch" in \
+        x86_64) sum=5be191e8c70a5007074254cb74d78dbfdd25cd5a61c27de7b8e5410122ec24f4 ;; \
+        aarch64) sum=a9c168dbea81a84671c6b7a5c1795cb0eb699020110d107ddfca427bd797e697 ;; \
+        *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
+    esac \
+    && curl -sSfo /tmp/rustup-init "https://static.rust-lang.org/rustup/archive/${RUSTUP_VERSION}/${arch}-unknown-linux-gnu/rustup-init" \
+    && echo "$sum  /tmp/rustup-init" | sha256sum -c - \
+    && chmod +x /tmp/rustup-init \
+    && /tmp/rustup-init -y --no-modify-path --profile minimal --default-toolchain "$RUST_TOOLCHAIN" \
+    && rm /tmp/rustup-init
+
+ENV PATH=/root/.cargo/bin:$PATH

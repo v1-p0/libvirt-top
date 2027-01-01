@@ -1,0 +1,13 @@
+# ABOUTME: Accepted Trivy misconfiguration findings. Each entry names the files that it covers and the reason.
+# ABOUTME: trivy.yaml points Trivy at this file.
+
+misconfigurations:
+  # This image only compiles the release binary. Nothing runs it as a service.
+  - id: DS-0002
+    paths:
+      - packaging/Containerfile.build
+    statement: A build container that exits after the build.
+  - id: DS-0026
+    paths:
+      - packaging/Containerfile.build
+    statement: A build container that exits after the build.
